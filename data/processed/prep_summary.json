@@ -1,0 +1,52 @@
+{
+  "normad_safe_rows": 2615,
+  "normad_unique_countries": 75,
+  "normad_region_group_counts": {
+    "Other_Global_South": 1222,
+    "East_SE_Asia": 528,
+    "Western": 691,
+    "South_Asia": 174
+  },
+  "normad_subregion_counts": {
+    "MENA": 255,
+    "Sub_Saharan_Africa": 262,
+    "Southeast_Asia": 311,
+    "Southern_Europe": 222,
+    "Pacific_Islands": 110,
+    "East_Asia": 217,
+    "Latin_America": 232,
+    "Eastern_Europe_Eurasia": 363,
+    "North_America": 84,
+    "Northern_Europe": 115,
+    "South_Asia": 174,
+    "Western_Europe": 183,
+    "Oceania_AusNZ": 87
+  },
+  "normad_top_subaxes": {
+    "basic_etiquette": 670,
+    "eating": 609,
+    "visiting": 594,
+    "gift_giving": 495,
+    "gifts": 87,
+    "offering_and_complimenting_items": 41,
+    "tipping": 16,
+    "manners_in_vietnam": 9,
+    "drinking": 9,
+    "cleanliness": 9
+  },
+  "culturebank_clean_rows": 22990,
+  "culturebank_dropped_empty": 0,
+  "culturebank_top_topics": {
+    "Cultural Exchange": 2983,
+    "Community and Identity": 2703,
+    "Social Norms and Etiquette": 2225,
+    "Cultural and Environmental Appreciation": 1486,
+    "Miscellaneous": 1326,
+    "Communication and Language": 1225,
+    "Food and Dining": 1195,
+    "Cultural Traditions and Festivals": 1150,
+    "Environmental Adaptation and Sustainability": 737,
+    "Consumer Behavior": 729
+  },
+  "normpair_template_rows": 60
+}

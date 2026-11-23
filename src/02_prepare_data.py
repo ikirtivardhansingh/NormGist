@@ -91,6 +91,7 @@ COUNTRY_TO_REGION = {
     "tunisia": ("MENA", "Other_Global_South"),
     "turkey": ("MENA", "Other_Global_South"),
     "turkiye": ("MENA", "Other_Global_South"),
+    "türkiye": ("MENA", "Other_Global_South"),
     "united arab emirates": ("MENA", "Other_Global_South"),
     "uae": ("MENA", "Other_Global_South"),
     "yemen": ("MENA", "Other_Global_South"),
