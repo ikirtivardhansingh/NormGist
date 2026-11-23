@@ -6,7 +6,7 @@
 - **H3 (Cluster-Explanation Retrieval):** Retrieving offline-distilled cluster norm explanations from an external KB (CultureBank) improves Global South Macro-F1 and reduces ECE over zero-shot and raw-passage RAG baselines.
 
 ## 2. Datasets & Anti-Leakage Contract
-- **Evaluation Benchmark:** `akhilayerukola/NormAd` (CC-BY-4.0, July 2026 revised release).
+- **Evaluation Benchmark:** akhilayerukola/NormAd (v2 neutral-fixed, N = 2,615, 75 countries, CC-BY-4.0).
 - **External Retrieval KB:** `SALT-NLP/CultureBank` (MIT; TikTok + Reddit splits).
 - **Anti-Leakage Rule:** NormAd's `Background`, `Value`, `Rule-of-Thumb`, and `Explanation` columns are strictly excluded from Arms A0–A4 and used only in the A5 Oracle upper-bound reference arm.
 

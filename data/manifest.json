@@ -1,0 +1,58 @@
+{
+  "generated_at_utc": "2026-11-23T21:42:14.710640+00:00",
+  "datasets": {
+    "normad": {
+      "hf_repo": "akhilayerukola/NormAd",
+      "split_used": "train",
+      "rows": 2615,
+      "columns": [
+        "ID",
+        "Country",
+        "Background",
+        "Axis",
+        "Subaxis",
+        "Value",
+        "Rule-of-Thumb",
+        "Story",
+        "Explanation",
+        "Gold Label"
+      ],
+      "unique_countries": 75,
+      "label_counts": {
+        "yes": 943,
+        "no": 875,
+        "neutral": 797
+      },
+      "sha256": "63d329f3ca8091d2ae8fda5c540a37bbb7a32c887962ad73de0a24cb9d266ae1"
+    },
+    "culturebank": {
+      "hf_repo": "SALT-NLP/CultureBank",
+      "splits": {
+        "tiktok": 11754,
+        "reddit": 11236
+      },
+      "total_rows": 22990,
+      "columns": [
+        "cultural group",
+        "context",
+        "goal",
+        "relation",
+        "actor",
+        "actor_behavior",
+        "recipient",
+        "recipient_behavior",
+        "other_descriptions",
+        "topic",
+        "agreement",
+        "num_support_bin",
+        "time_range",
+        "eval_whole_desc",
+        "eval_scenario",
+        "eval_persona",
+        "eval_question",
+        "_source_split"
+      ],
+      "sha256": "e797886e4bc35f996f47bad7f8a9884b213faac4cd99d3c335e93133558e38eb"
+    }
+  }
+}
