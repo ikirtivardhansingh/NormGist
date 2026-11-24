@@ -13,8 +13,6 @@ import pandas as pd
 RAW_DIR = Path("data/raw")
 OUT_DIR = Path("data/processed")
 
-# Clean mapping of country names (normalized lowercase, spaces) -> (un_subregion, region_group)
-# region_group has 4 headline buckets: Western, South_Asia, East_SE_Asia, Other_Global_South
 COUNTRY_TO_REGION = {
     # --- Western / Global North ---
     "united states": ("North_America", "Western"),

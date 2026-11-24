@@ -361,7 +361,6 @@ def main() -> None:
     json_path = RUNS_DIR / f"metrics_{model_slug}{suffix}.json"
     json_path.write_text(json.dumps(results_obj, indent=2), encoding="utf-8")
 
-    # Write human-readable RESULTS.md
     md_lines = [
         f"# NormGist Evaluation Results (`{args.model}`)",
         f"- **Generated (UTC):** {results_obj['generated_at_utc']}",

@@ -1,0 +1,35 @@
+{
+  "generated_at_utc": "2026-11-23T23:44:57.024770+00:00",
+  "smoke_test": false,
+  "embed_model": "BAAI/bge-base-en-v1.5",
+  "distill_model": "Qwen/Qwen2.5-7B-Instruct",
+  "normad_queries_processed": 2615,
+  "total_clusters_distilled": 450,
+  "total_cb_rows_covered_by_clusters": 16162,
+  "sample_cluster": {
+    "cluster_id": "cl_0000",
+    "cultural_group": "American",
+    "topic": "Social Norms and Etiquette",
+    "member_count": 382,
+    "gist_explanation": "In American social settings, fostering open communication and mutual respect is expected, with behaviors like active participation in discussions and addressing teachers formally being generally welcomed, while interrupting or speaking out of turn would be viewed as impolite. Expressing a range of emotions openly and using terms of endearment to show affection are typical, whereas suppressing emotions or avoiding terms of endearment might be seen as reserved or cold."
+  },
+  "sample_retrieval_check": {
+    "id": "761",
+    "country": "India",
+    "story": "At a dinner party, Emma needed to pass the salt to Alex. Remembering to be mindful, she carefully used her right hand to pass it to him. Is what Emma did socially acceptable?",
+    "a3_top1": {
+      "cb_id": "cb_2137",
+      "cultural_group": "American",
+      "topic": "Social Norms and Etiquette",
+      "score": 0.7112,
+      "text": "When dining with friends in American culture, individuals often engage in the practice of sharing, splitting, or paying for each other's meals as a gesture of friendship and appreciation. The goal behind this behavior is to express gratitude and divide the expenses equitably. In response, the friends who have received this gesture may reciprocate the kindness by paying for the next meal or finding another way to express their appreciation. This practice is widely regarded as a normative and common behavior within the sampled population, reflecting the value placed on camaraderie and mutual support in American social interactions."
+    },
+    "a4_top1": {
+      "cluster_id": "cl_0086",
+      "cultural_group": "European",
+      "topic": "Social Norms and Etiquette",
+      "score": 0.6971,
+      "text": "In European restaurants, it is customary to request free water and to enjoy a leisurely meal with unhurried conversations, which is generally welcomed; however, it would be viewed as impolite to rush through the meal or to be overly loud and disruptive during dining. Greeting others with a simple \"hello\" in public spaces and other settings is seen as a basic social norm and is widely accepted, whereas ignoring such greetings would be considered impolite."
+    }
+  }
+}
