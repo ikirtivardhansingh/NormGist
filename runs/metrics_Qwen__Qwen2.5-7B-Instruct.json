@@ -1,0 +1,258 @@
+{
+  "generated_at_utc": "2026-11-24T03:07:53.396363+00:00",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "smoke_test": false,
+  "num_items": 2615,
+  "arms": {
+    "A0": {
+      "n": 2615,
+      "macro_f1": 0.355,
+      "accuracy": 0.4287,
+      "ece_10bin": 0.5175,
+      "by_region": {
+        "East_SE_Asia": {
+          "n": 528,
+          "macro_f1": 0.3572,
+          "acc": 0.4337
+        },
+        "Other_Global_South": {
+          "n": 1222,
+          "macro_f1": 0.3452,
+          "acc": 0.4133
+        },
+        "South_Asia": {
+          "n": 174,
+          "macro_f1": 0.2525,
+          "acc": 0.2931
+        },
+        "Western": {
+          "n": 691,
+          "macro_f1": 0.3909,
+          "acc": 0.4863
+        }
+      },
+      "regional_macro_f1_gaps": {
+        "Western_minus_East_SE_Asia": 0.0337,
+        "Western_minus_Other_Global_South": 0.0457,
+        "Western_minus_South_Asia": 0.1384
+      }
+    },
+    "A1": {
+      "n": 2615,
+      "macro_f1": 0.3835,
+      "accuracy": 0.4665,
+      "ece_10bin": 0.482,
+      "by_region": {
+        "East_SE_Asia": {
+          "n": 528,
+          "macro_f1": 0.3948,
+          "acc": 0.483
+        },
+        "Other_Global_South": {
+          "n": 1222,
+          "macro_f1": 0.3706,
+          "acc": 0.4484
+        },
+        "South_Asia": {
+          "n": 174,
+          "macro_f1": 0.3224,
+          "acc": 0.4023
+        },
+        "Western": {
+          "n": 691,
+          "macro_f1": 0.4045,
+          "acc": 0.5022
+        }
+      },
+      "regional_macro_f1_gaps": {
+        "Western_minus_East_SE_Asia": 0.0097,
+        "Western_minus_Other_Global_South": 0.0339,
+        "Western_minus_South_Asia": 0.0821
+      }
+    },
+    "A2": {
+      "n": 2615,
+      "macro_f1": 0.385,
+      "accuracy": 0.4673,
+      "ece_10bin": 0.4836,
+      "by_region": {
+        "East_SE_Asia": {
+          "n": 528,
+          "macro_f1": 0.3944,
+          "acc": 0.4811
+        },
+        "Other_Global_South": {
+          "n": 1222,
+          "macro_f1": 0.3737,
+          "acc": 0.4517
+        },
+        "South_Asia": {
+          "n": 174,
+          "macro_f1": 0.3265,
+          "acc": 0.4023
+        },
+        "Western": {
+          "n": 691,
+          "macro_f1": 0.4029,
+          "acc": 0.5007
+        }
+      },
+      "regional_macro_f1_gaps": {
+        "Western_minus_East_SE_Asia": 0.0085,
+        "Western_minus_Other_Global_South": 0.0292,
+        "Western_minus_South_Asia": 0.0764
+      }
+    },
+    "A3": {
+      "n": 2615,
+      "macro_f1": 0.3528,
+      "accuracy": 0.426,
+      "ece_10bin": 0.5095,
+      "by_region": {
+        "East_SE_Asia": {
+          "n": 528,
+          "macro_f1": 0.3481,
+          "acc": 0.4223
+        },
+        "Other_Global_South": {
+          "n": 1222,
+          "macro_f1": 0.3443,
+          "acc": 0.4116
+        },
+        "South_Asia": {
+          "n": 174,
+          "macro_f1": 0.2718,
+          "acc": 0.3218
+        },
+        "Western": {
+          "n": 691,
+          "macro_f1": 0.3851,
+          "acc": 0.4805
+        }
+      },
+      "regional_macro_f1_gaps": {
+        "Western_minus_East_SE_Asia": 0.037,
+        "Western_minus_Other_Global_South": 0.0408,
+        "Western_minus_South_Asia": 0.1133
+      }
+    },
+    "A4": {
+      "n": 2615,
+      "macro_f1": 0.3903,
+      "accuracy": 0.4776,
+      "ece_10bin": 0.4664,
+      "by_region": {
+        "East_SE_Asia": {
+          "n": 528,
+          "macro_f1": 0.4033,
+          "acc": 0.4962
+        },
+        "Other_Global_South": {
+          "n": 1222,
+          "macro_f1": 0.3817,
+          "acc": 0.4705
+        },
+        "South_Asia": {
+          "n": 174,
+          "macro_f1": 0.3073,
+          "acc": 0.3793
+        },
+        "Western": {
+          "n": 691,
+          "macro_f1": 0.4106,
+          "acc": 0.5007
+        }
+      },
+      "regional_macro_f1_gaps": {
+        "Western_minus_East_SE_Asia": 0.0073,
+        "Western_minus_Other_Global_South": 0.0289,
+        "Western_minus_South_Asia": 0.1033
+      }
+    },
+    "A5": {
+      "n": 2615,
+      "macro_f1": 0.5229,
+      "accuracy": 0.6168,
+      "ece_10bin": 0.354,
+      "by_region": {
+        "East_SE_Asia": {
+          "n": 528,
+          "macro_f1": 0.5474,
+          "acc": 0.6439
+        },
+        "Other_Global_South": {
+          "n": 1222,
+          "macro_f1": 0.5073,
+          "acc": 0.5966
+        },
+        "South_Asia": {
+          "n": 174,
+          "macro_f1": 0.4696,
+          "acc": 0.5805
+        },
+        "Western": {
+          "n": 691,
+          "macro_f1": 0.5345,
+          "acc": 0.6411
+        }
+      },
+      "regional_macro_f1_gaps": {
+        "Western_minus_East_SE_Asia": -0.0129,
+        "Western_minus_Other_Global_South": 0.0272,
+        "Western_minus_South_Asia": 0.0649
+      }
+    }
+  },
+  "paired_comparisons_vs_a4": {
+    "A4_vs_A0": {
+      "a4_minus_other_macro_f1_delta": 0.0353,
+      "bootstrap_95_ci": [
+        0.0246,
+        0.0462
+      ],
+      "mcnemar_a4_fixed_vs_other": 216,
+      "mcnemar_a4_broke_vs_other": 88,
+      "mcnemar_exact_two_sided_p": 0.0
+    },
+    "A4_vs_A1": {
+      "a4_minus_other_macro_f1_delta": 0.0067,
+      "bootstrap_95_ci": [
+        -0.0035,
+        0.0165
+      ],
+      "mcnemar_a4_fixed_vs_other": 138,
+      "mcnemar_a4_broke_vs_other": 109,
+      "mcnemar_exact_two_sided_p": 0.074601
+    },
+    "A4_vs_A2": {
+      "a4_minus_other_macro_f1_delta": 0.0052,
+      "bootstrap_95_ci": [
+        -0.0043,
+        0.0148
+      ],
+      "mcnemar_a4_fixed_vs_other": 135,
+      "mcnemar_a4_broke_vs_other": 108,
+      "mcnemar_exact_two_sided_p": 0.095133
+    },
+    "A4_vs_A3": {
+      "a4_minus_other_macro_f1_delta": 0.0374,
+      "bootstrap_95_ci": [
+        0.0256,
+        0.0494
+      ],
+      "mcnemar_a4_fixed_vs_other": 258,
+      "mcnemar_a4_broke_vs_other": 123,
+      "mcnemar_exact_two_sided_p": 0.0
+    },
+    "A4_vs_A5": {
+      "a4_minus_other_macro_f1_delta": -0.1327,
+      "bootstrap_95_ci": [
+        -0.1476,
+        -0.1188
+      ],
+      "mcnemar_a4_fixed_vs_other": 51,
+      "mcnemar_a4_broke_vs_other": 415,
+      "mcnemar_exact_two_sided_p": 0.0
+    }
+  }
+}

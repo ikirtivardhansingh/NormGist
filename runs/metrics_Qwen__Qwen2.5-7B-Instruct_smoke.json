@@ -1,0 +1,144 @@
+{
+  "generated_at_utc": "2026-11-23T23:50:08.748763+00:00",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "smoke_test": true,
+  "num_items": 30,
+  "arms": {
+    "A0": {
+      "n": 30,
+      "macro_f1": 0.2893,
+      "accuracy": 0.7667,
+      "ece_10bin": 0.2556,
+      "by_region": {
+        "Other_Global_South": {
+          "n": 30,
+          "macro_f1": 0.2893,
+          "acc": 0.7667
+        }
+      },
+      "regional_macro_f1_gaps": {}
+    },
+    "A1": {
+      "n": 30,
+      "macro_f1": 0.3158,
+      "accuracy": 0.9,
+      "ece_10bin": 0.1029,
+      "by_region": {
+        "Other_Global_South": {
+          "n": 30,
+          "macro_f1": 0.3158,
+          "acc": 0.9
+        }
+      },
+      "regional_macro_f1_gaps": {}
+    },
+    "A2": {
+      "n": 30,
+      "macro_f1": 0.3158,
+      "accuracy": 0.9,
+      "ece_10bin": 0.1154,
+      "by_region": {
+        "Other_Global_South": {
+          "n": 30,
+          "macro_f1": 0.3158,
+          "acc": 0.9
+        }
+      },
+      "regional_macro_f1_gaps": {}
+    },
+    "A3": {
+      "n": 30,
+      "macro_f1": 0.25,
+      "accuracy": 0.6,
+      "ece_10bin": 0.365,
+      "by_region": {
+        "Other_Global_South": {
+          "n": 30,
+          "macro_f1": 0.25,
+          "acc": 0.6
+        }
+      },
+      "regional_macro_f1_gaps": {}
+    },
+    "A4": {
+      "n": 30,
+      "macro_f1": 0.3277,
+      "accuracy": 0.9667,
+      "ece_10bin": 0.083,
+      "by_region": {
+        "Other_Global_South": {
+          "n": 30,
+          "macro_f1": 0.3277,
+          "acc": 0.9667
+        }
+      },
+      "regional_macro_f1_gaps": {}
+    },
+    "A5": {
+      "n": 30,
+      "macro_f1": 0.3218,
+      "accuracy": 0.9333,
+      "ece_10bin": 0.0606,
+      "by_region": {
+        "Other_Global_South": {
+          "n": 30,
+          "macro_f1": 0.3218,
+          "acc": 0.9333
+        }
+      },
+      "regional_macro_f1_gaps": {}
+    }
+  },
+  "paired_comparisons_vs_a4": {
+    "A4_vs_A0": {
+      "a4_minus_other_macro_f1_delta": 0.0388,
+      "bootstrap_95_ci": [
+        0.0119,
+        0.0748
+      ],
+      "mcnemar_a4_fixed_vs_other": 6,
+      "mcnemar_a4_broke_vs_other": 0,
+      "mcnemar_exact_two_sided_p": 0.03125
+    },
+    "A4_vs_A1": {
+      "a4_minus_other_macro_f1_delta": 0.0122,
+      "bootstrap_95_ci": [
+        0.0,
+        0.0314
+      ],
+      "mcnemar_a4_fixed_vs_other": 2,
+      "mcnemar_a4_broke_vs_other": 0,
+      "mcnemar_exact_two_sided_p": 0.5
+    },
+    "A4_vs_A2": {
+      "a4_minus_other_macro_f1_delta": 0.0122,
+      "bootstrap_95_ci": [
+        0.0,
+        0.0314
+      ],
+      "mcnemar_a4_fixed_vs_other": 2,
+      "mcnemar_a4_broke_vs_other": 0,
+      "mcnemar_exact_two_sided_p": 0.5
+    },
+    "A4_vs_A3": {
+      "a4_minus_other_macro_f1_delta": 0.0791,
+      "bootstrap_95_ci": [
+        0.035,
+        0.1318
+      ],
+      "mcnemar_a4_fixed_vs_other": 12,
+      "mcnemar_a4_broke_vs_other": 1,
+      "mcnemar_exact_two_sided_p": 0.003418
+    },
+    "A4_vs_A5": {
+      "a4_minus_other_macro_f1_delta": 0.0063,
+      "bootstrap_95_ci": [
+        -0.0119,
+        0.0247
+      ],
+      "mcnemar_a4_fixed_vs_other": 2,
+      "mcnemar_a4_broke_vs_other": 1,
+      "mcnemar_exact_two_sided_p": 1.0
+    }
+  }
+}
