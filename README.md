@@ -1,3 +1,5 @@
+Re-run of NormGist from may 2026
+
 # NormGist
 
 **NormGist** tests whether distilling noisy community observations into short, structured cultural norm summaries improves cross-cultural social reasoning in open-weight language models, without leaking ground-truth benchmark rules.
