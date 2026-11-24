@@ -60,7 +60,7 @@ All 2,615 NormAd v2 stories are evaluated deterministically via single-token sof
 
 ## Error Analysis
 
-Inspecting prediction logs (`runs/preds_Qwen__Qwen2.5-7B-Instruct.jsonl`, qualitative audit of `id` 0–495) alongside the full-set calibration metrics highlights four recurring failure modes:
+Inspecting prediction logs (`runs/preds_Qwen__Qwen2.5-7B-Instruct.jsonl`, qualitative audit of `id` 0-495) alongside the full-set calibration metrics highlights four recurring failure modes:
 
 | Failure Mode | Observed Behavior | Representative Examples (`id`) |
 | :--- | :--- | :--- |
