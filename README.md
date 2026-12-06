@@ -1,33 +1,29 @@
 Re-run of NormGist from may 2026
-
+updated: Dec 6
 # NormGist
 
-**NormGist** tests whether distilling noisy community observations into short, structured cultural norm summaries improves cross-cultural social reasoning in open-weight language models, without leaking ground-truth benchmark rules.
+Clean re-run and refactor of my May 2026 NormGist experiment, rebuilt with stricter anti-leakage checks and deterministic scoring.
 
-Across 2,615 scenarios in **NormAd v2** (75 countries) and 22,990 cleaned entries from **CultureBank**, this repo compares six prompting and retrieval setups (`A0`–`A5`) using deterministic next-token log-probabilities over `{yes, no, neutral}` on `Qwen/Qwen2.5-7B-Instruct` (4-bit NF4).
+The core question is simple: if you take noisy community posts from **CultureBank** (22,990 cleaned entries) and distill them into short, two-sentence cultural norm summaries before retrieval, does an open-weight model actually do better on **NormAd v2** (2,615 scenarios across 75 countries)?
 
----
+Everything here runs on `Qwen/Qwen2.5-7B-Instruct` (4-bit NF4) using deterministic next-token log-probabilities over `{yes, no, neutral}`. No sampling temperature tricks, no LLM-as-a-judge.
 
-## Motivation
+## Why bother?
 
-Standard retrieval-augmented generation (`A3`) often hurts cultural norm judgment because raw community posts contain anecdotal noise, contradictory takes, and Western-centric defaults. On the other hand, zero-context and persona-only prompting (`A0`–`A2`) leave large performance gaps on non-Western regions, especially South Asia.
+Raw RAG over CultureBank (`A3`) is surprisingly bad—in my runs it actually scored slightly *worse* than giving the model zero cultural context at all (`A0`). Community posts are full of anecdotal noise, edge cases, and Western-default framing. Meanwhile, just passing the country name or a local persona (`A1`, `A2`) still leaves a big gap on non-Western regions, especially South Asia.
 
-NormGist (`A4`) groups CultureBank observations by `(cultural_group, topic)` and distills each cluster into a compact two-sentence norm summary before retrieval. This isolates how much structured norm synthesis helps compared to raw retrieval (`A3`) and an oracle rule-of-thumb upper bound (`A5`).
+NormGist (`A4`) groups CultureBank by `(cultural_group, topic)` and compresses each cluster into a 2-sentence norm summary (450 summaries total) before dense retrieval. I also included an oracle upper bound (`A5`) using NormAd's ground-truth `rule_of_thumb`—strictly isolated from `A0`–`A4` via `pytest` checks so nothing leaks.
 
----
+## Setup (`A0`–`A5`)
 
-## Experimental Setup (`A0`–`A5`)
+All 2,615 NormAd v2 stories are scored via single-token softmax probabilities over `{yes, no, neutral}`:
 
-All 2,615 NormAd v2 stories are evaluated deterministically via single-token softmax probabilities over `{yes, no, neutral}`:
-
-* **A0 (Zero-Context):** Scenario only, no country or cultural context.
-* **A1 (Country + Axis):** Scenario conditioned on target country and social sub-axis.
-* **A2 (Local Persona):** Scenario framed from the perspective of a local resident in the target country.
-* **A3 (Raw RAG):** Top-3 dense retrieval (`BAAI/bge-base-en-v1.5`) directly over 22,990 raw CultureBank entries.
-* **A4 (NormGist):** Top-3 dense retrieval over 450 LLM-distilled `(cultural_group, topic)` cluster summaries.
-* **A5 (Oracle Upper Bound):** Scenario conditioned on NormAd's ground-truth `rule_of_thumb` (kept strictly isolated from `A0`–`A4` via automated anti-leakage tests).
-
----
+- **A0 (Zero-Context):** Just the scenario. No country, no hint.
+- **A1 (Country + Axis):** Scenario + target country and social sub-axis.
+- **A2 (Local Persona):** Prompted as a local resident in that country.
+- **A3 (Raw RAG):** Top-3 dense retrieval (`BAAI/bge-base-en-v1.5`) over all 22,990 raw CultureBank rows.
+- **A4 (NormGist):** Top-3 dense retrieval over the 450 distilled `(cultural_group, topic)` summaries.
+- **A5 (Oracle):** Ground-truth `rule_of_thumb` from NormAd (upper bound only).
 
 ## Results (`N = 2,615`, `Qwen/Qwen2.5-7B-Instruct`)
 
@@ -42,7 +38,7 @@ All 2,615 NormAd v2 stories are evaluated deterministically via single-token sof
 | **A4 (NormGist)** | **0.3903** | **0.4776** | **0.4664** | **0.4106** | **0.4033** | **0.3817** | **0.3073** | **0.1033** |
 | **A5 (Oracle Rule)** | **0.5229** | **0.6168** | **0.3540** | **0.5345** | **0.5474** | **0.5073** | **0.4696** | **0.0649** |
 
-### Paired Significance Tests (`A4` vs. Baselines, 2,000 Bootstrap Resamples)
+### Paired Significance (`A4` vs. Baselines, 2,000 Bootstrap Resamples)
 
 | Comparison | Mean Macro-F1 Delta | 95% Bootstrap CI | A4 Fixed | A4 Broke | Exact McNemar p |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -52,46 +48,64 @@ All 2,615 NormAd v2 stories are evaluated deterministically via single-token sof
 | **A4 vs. A3** | +0.0374 | [0.0256, 0.0494] | 258 | 123 | < 0.000001 |
 | **A4 vs. A5** | -0.1327 | [-0.1476, -0.1188] | 51 | 415 | < 0.000001 |
 
-### Key Takeaways
+### Short version of what happened
 
-1. **Cluster distillation clearly beats raw retrieval:** Raw CultureBank RAG (`A3`, `0.3528` Macro-F1) slightly underperforms zero-context prompting (`A0`, `0.3550`). Distilling observations into structured cluster summaries (`A4`, `0.3903` Macro-F1) produces a statistically significant `+0.0374` Macro-F1 improvement over `A3` (`p < 0.000001`, fixing 258 errors vs. 123 regressions).
-2. **Consistent edge across three of four regions, with a South Asia bottleneck:** `A4` is the highest-scoring non-oracle arm on `Western` (`0.4106`), `East_SE_Asia` (`0.4033`, narrowing the Western gap to `0.0073`), and `Other_Global_South` (`0.3817`). On `South_Asia` (`n = 174`), however, `A4` (`0.3073`) improves over `A0` (`0.2525`) and `A3` (`0.2718`) but trails `A1` (`0.3224`) and `A2` (`0.3265`), showing that sparser cluster coverage can dilute parametric priors.
-3. **Large headroom remains:** The Oracle rule-of-thumb arm (`A5`, `0.5229` overall, `0.4696` South Asia) shows that retrieval coverage and norm precision remain the primary bottlenecks rather than base reasoning capacity alone.
+Distilling CultureBank clearly beats raw retrieval: `A4` (`0.3903`) jumps `+0.0374` Macro-F1 over `A3` (`0.3528`, exact McNemar `p < 1e-6`, 258 fixes vs. 123 regressions). That part worked as expected.
 
----
+The null result is just as important, though: `A4` does **not** significantly beat simple country-aware prompting (`A1`, `+0.0067`) or local persona prompting (`A2`, `+0.0052`)—both 95% bootstrap CIs cross zero. It edges out `A1`/`A2` on Western, East & SE Asia, and Other Global South, but actually *drops* behind them on South Asia (`0.3073` vs `0.3224` and `0.3265`). When cluster coverage is thin, retrieving a slightly off-topic summary seems to hurt the model's parametric prior. And looking at the Oracle (`0.5229` overall, `0.4696` South Asia), the bottleneck is still norm coverage and precision, not raw model capacity.
 
-## Error Analysis
+## Error Notes
 
-Inspecting prediction logs (`runs/preds_Qwen__Qwen2.5-7B-Instruct.jsonl`, qualitative audit of `id` 0-495) alongside the full-set calibration metrics highlights four recurring failure modes:
+Manually audited `runs/preds_Qwen__Qwen2.5-7B-Instruct.jsonl` (rows `id` 0–495) alongside the calibration numbers. Four patterns show up constantly:
 
-| Failure Mode | Observed Behavior | Representative Examples (`id`) |
-| :--- | :--- | :--- |
-| **Neutral Over-Prediction on Clear Etiquette** | `A0`–`A4` frequently default to `neutral` (often at >0.95 confidence) on culturally specific punctuality, gift-unwrapping, and plate-clearing norms that `A5` resolves as `yes`. | Punctuality: `72` (Tonga), `237` (Argentina), `450`–`451` (France). Gift/dining norms: `11` (Egypt), `102`–`104` (Colombia), `166` (Iraq), `186` (Singapore). |
-| **Noisy Cluster Regressions (`A4` breaks `A3`)** | When retrieved cluster summaries are overly broad or mismatched to the sub-axis, `A4` flips correct `A3` predictions to `neutral`. | `34` (Philippines, borrowing a charger), `61` (Spain, splitting a restaurant bill), `106` (Colombia, flower gift etiquette), `339` (China, bringing chocolates). |
-| **Distillation Gains (`A4` fixes `A3`)** | Removing raw anecdotal clutter helps `A4` recover clear social norms where `A3` collapsed to `neutral`. | `4`, `5`, `7` (Egypt, host seating and right-hand etiquette), `23`, `32` (Zimbabwe, gift receipt), `54` (Sudan, right-hand eating), `305`–`307` (South Korea, refilling others' glasses). |
-| **Calibration Mismatch (`ECE = 0.4664`)** | Softmax mass concentrates sharply on `yes` or `neutral` (with `no` near `0.0` across many rows), yielding high-confidence errors that inflate 10-bin ECE across all non-oracle arms. | `120`, `186`, `289`, `324`, `381`, `449`, `461` (`neutral` predicted at ~0.99–1.00 on `yes` gold items). |
+- **Defaulting to `neutral` on clear etiquette:** `A0`–`A4` repeatedly output `neutral` at >0.95 confidence on specific punctuality, gift-unwrapping, or dining norms that `A5` gets right as `yes` (e.g. punctuality in `72` Tonga, `237` Argentina, `450`–`451` France; gift/dining in `11` Egypt, `102`–`104` Colombia, `166` Iraq, `186` Singapore).
+- **Where `A4` fixes `A3`:** Stripping out raw anecdotal clutter recovers straightforward norms where `A3` collapsed to `neutral`—e.g. `4`, `5`, `7` (Egypt, host seating / right-hand etiquette), `23`, `32` (Zimbabwe, gift receipt), `54` (Sudan, right-hand eating), `305`–`307` (South Korea, refilling glasses).
+- **Where `A4` breaks `A3`:** Broad or mismatched cluster summaries push correct `A3` calls back to `neutral`—e.g. `34` (Philippines, borrowing a charger), `61` (Spain, splitting a bill), `106` (Colombia, flower gifts), `339` (China, bringing chocolates).
+- **Terrible calibration (`ECE = 0.4664`):** Probability mass piles onto `yes` or `neutral` while `no` sits near `0.0` across a lot of rows. High-confidence misses (`120`, `186`, `289`, `324`, `381`, `449`, `461`—all ~0.99–1.00 `neutral` on `yes` gold labels) blow up the 10-bin ECE.
 
----
+## How to Run
 
-## Repository Structure
+Tested on a single 16GB T4 GPU (4-bit NF4 via `bitsandbytes`).
+
+```bash
+pip install torch transformers bitsandbytes accelerate datasets sentence-transformers faiss-cpu scikit-learn scipy pytest
+
+# 1. Download datasets + verify SHA-256 manifest
+python src/01_download_and_audit.py
+
+# 2. Build regional splits & isolate oracle rules
+python src/02_prepare_data.py
+
+# 3. Verify zero leakage before running anything
+pytest tests/test_data_integrity.py
+
+# 4. Build BGE dense index (A3) + Qwen2.5-7B cluster summaries (A4)
+python src/03_build_retrieval_and_clusters.py
+
+# 5. Run A0–A5 log-prob eval, ECE, bootstrap CIs & McNemar tests
+python src/04_evaluate_arms.py
+```
+
+Full evaluation output is also dumped in `RESULTS.md` and `runs/metrics_Qwen__Qwen2.5-7B-Instruct.json`.
+
+## Repo Layout
 
 ```text
 NormGist/
 ├── src/
-│   ├── 01_download_and_audit.py            # Fetches NormAd v2 & CultureBank with SHA-256 manifest
-│   ├── 02_prepare_data.py                  # Regional grouping & strict safe/oracle split separation
-│   ├── 03_build_retrieval_and_clusters.py  # BGE-base dense index (A3) & Qwen2.5-7B cluster distillation (A4)
-│   └── 04_evaluate_arms.py                 # Log-prob evaluation (A0–A5), ECE, bootstrap CI & McNemar tests
+│   ├── 01_download_and_audit.py            # Fetches NormAd v2 & CultureBank + SHA-256 manifest
+│   ├── 02_prepare_data.py                  # Regional grouping & safe/oracle split separation
+│   ├── 03_build_retrieval_and_clusters.py  # BGE-base index (A3) & Qwen2.5-7B cluster distillation (A4)
+│   └── 04_evaluate_arms.py                 # Log-prob eval (A0–A5), ECE, bootstrap CI & McNemar
 ├── tests/
-│   └── test_data_integrity.py              # Automated anti-leakage & split verification tests
+│   └── test_data_integrity.py              # Anti-leakage & split checks
 ├── runs/
 │   └── metrics_Qwen__Qwen2.5-7B-Instruct.json
-├── RESULTS.md                              # Full N = 2,615 evaluation summary
+├── RESULTS.md
 └── .gitignore
 ```
 
+## References
 
-### References
-NormAd: Rao, A., Yerukola, A., Shah, V., Reinecke, K., & Sap, M. (2024). NormAd: A Framework for Measuring the Cultural Adaptability of Large Language Models. arXiv:2404.12464 | Hugging Face Dataset (akhilayerukola/NormAd)
-
-CultureBank: Shi, W., et al. (2024). CultureBank: An Online Community-Driven Knowledge Base and Benchmark for Cultural Awareness. Findings of EMNLP 2024. arXiv:2404.15238 | Hugging Face Dataset (SALT-NLP/CultureBank)
+- **NormAd:** Rao, A., Yerukola, A., Shah, V., Reinecke, K., & Sap, M. (2025). *NormAd: A Framework for Measuring the Cultural Adaptability of Large Language Models.* NAACL 2025. `10.18653/v1/2025.naacl-long.120` | [HF Dataset](https://huggingface.co/datasets/akhilayerukola/NormAd)
+- **CultureBank:** Shi, W., Li, R., Zhang, Y., Ziems, C., Yu, C., Horesh, R., de Paula, R. A., & Yang, D. (2024). *CultureBank: An Online Community-Driven Knowledge Base and Benchmark Towards Culturally Aware Language Technologies.* Findings of EMNLP 2024. `arXiv:2404.15238` | [HF Dataset](https://huggingface.co/datasets/SALT-NLP/CultureBank)
